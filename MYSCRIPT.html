@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Important Question</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:40px;
+}
+
+button{
+    font-size:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#no{
+    background:#cccccc;
+    position:absolute;
+}
+
+#message{
+    margin-top:20px;
+    font-size:22px;
+    color:#ff4d88;
+    display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+<h1>Can I call you tonight? :33 </h1>
+
+<button id="yes">Yes ❤️</button> <button id="no">No</button>
+
+<div id="message">Nice choice u.u️</div>
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+
+function moveButton() {
+
+    const maxX = window.innerWidth - 120;
+    const maxY = window.innerHeight - 60;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("mousemove", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+});
+
+</script>
+
+</body>
+</html>
